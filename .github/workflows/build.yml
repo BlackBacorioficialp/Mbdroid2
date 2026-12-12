@@ -25,9 +25,9 @@ jobs:
 
     - name: Compilar o Motor do CSX
       run: |
-        # A MÁGICA: Procura a pasta "csx" onde quer que ela esteja e entra nela
-        CSX_DIR=$(find . -maxdepth 2 -type d -name "csx" | head -n 1)
-        echo "Entrando na pasta: $CSX_DIR"
+        # MÁGICA: Encontra a pasta que tem o CMakeLists.txt
+        CSX_DIR=$(find . -name "CMakeLists.txt" -exec dirname {} \; | head -n 1)
+        echo "Entrando na pasta do projeto: $CSX_DIR"
         cd "$CSX_DIR"
         
         mkdir build_android
