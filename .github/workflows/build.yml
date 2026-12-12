@@ -12,9 +12,9 @@ jobs:
     - name: Checkout do Código
       uses: actions/checkout@v4
 
-    - name: Descompactar o Projeto
+    - name: Descompactar o Projeto Bionic
       run: |
-        unzip -q csx-recomp-main.zip
+        unzip -q csx-recomp-Bionic.zip
         ls -la
 
     - name: Configurar Android NDK e CMake
@@ -28,14 +28,12 @@ jobs:
         mkdir build_android
         cd build_android
         
-        # Configura o CMake para o Android
         cmake .. \
           -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
           -DANDROID_ABI=arm64-v8a \
           -DANDROID_PLATFORM=android-21 \
           -DCMAKE_BUILD_TYPE=Release
         
-        # Compila com 4 núcleos
         make -j4
 
     - name: Fazer Upload da Biblioteca (.so)
