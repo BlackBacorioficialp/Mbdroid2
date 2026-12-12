@@ -15,6 +15,7 @@ jobs:
     - name: Descompactar o Projeto Bionic
       run: |
         unzip -q csx-recomp-Bionic.zip
+        echo "--- Arquivos na raiz ---"
         ls -la
 
     - name: Configurar Android NDK e CMake
@@ -24,7 +25,11 @@ jobs:
 
     - name: Compilar o Motor do CSX
       run: |
-        cd csx-recomp-main/csx
+        # A MÁGICA: Procura a pasta "csx" onde quer que ela esteja e entra nela
+        CSX_DIR=$(find . -maxdepth 2 -type d -name "csx" | head -n 1)
+        echo "Entrando na pasta: $CSX_DIR"
+        cd "$CSX_DIR"
+        
         mkdir build_android
         cd build_android
         
@@ -40,4 +45,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: CSX-Bionic-Library
-        path: csx-recomp-main/csx/build_android/**/*.so
+        path: "**/build_android/**/*.so"
